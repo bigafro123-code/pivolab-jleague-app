@@ -28,7 +28,9 @@ const CLUBS = [
   { teamId: 'shimizu', url: 'https://www.s-pulse.co.jp/tickets/schedule' },
   { teamId: 'kyoto', url: 'https://www.sanga-fc.jp/ticket/schedule' },
   { teamId: 'gamba', url: 'https://www.gamba-osaka.net/ticket/schedule/' },
-  { teamId: 'nagasaki', url: 'https://www.v-varen.com/tickets_new' },
+  // 全角数字/記号(８／１２（水）等)で書かれているため normalizeFullWidth で
+  // 半角化した上でslash形式として解析する。
+  { teamId: 'nagasaki', url: 'https://www.v-varen.com/tickets_new', format: 'slash' },
   { teamId: 'verdy', url: 'https://www.verdy.co.jp/ticket/schedule/' },
   // kawasakiは対象外: frontale.co.jp/tickets/はJavaScriptで動的に描画される
   // ページで、生HTMLの取得(fetch+cheerio)には試合情報が一切含まれないため、
@@ -63,13 +65,21 @@ const TEAM_NAME_HINTS = {
   nagasaki: ['長崎'],
 };
 
+// クラブによっては日付・時刻を全角の数字/コロン/カッコ(８／１２（水）１９：００など)で
+// 書いているため、半角に正規化してから各パーサーにかける。全角英数記号は
+// U+FF01〜U+FF5E の範囲にあり、対応する半角文字からちょうど0xFEE0だけ
+// シフトした位置にあるため、範囲一括変換で半角化できる。
+function normalizeFullWidth(text) {
+  return text.replace(/[！-～]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+}
+
 async function fetchPageText(url) {
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TicketCheckerBot/1.0)' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
   const $ = cheerio.load(html);
   $('script, style, noscript').remove();
-  return $('body').text().replace(/\s+/g, ' ');
+  return normalizeFullWidth($('body').text().replace(/\s+/g, ' '));
 }
 
 // テキストの中から「対戦相手名 ... 一般 ... M月D日 ... HH:MM」のパターンを探す
@@ -95,17 +105,20 @@ function findSaleDateKanjiFormat(text, opponentHints) {
   return null;
 }
 
-// 対戦相手名から「詳細はこちら」までの1試合分のブロックを切り出し、その中に
-// 並ぶ「M/D(曜)HH:MM」形式の日時のうち最後(=一次→二次→三次→一般の並び順で
-// 一番最後に出てくる一般販売)を採用する。「一般」という文字列が日付の近くに
-// 繰り返し書かれておらず、表の列位置だけで種別が分かるページ向け
-// (例: 横浜F・マリノス公式サイト)。
+// 対戦相手名から、次の対戦カードの見出し(「第N節」)の直前までを1試合分の
+// ブロックとして切り出し、その中に並ぶ「M/D(曜)HH:MM」形式の日時のうち
+// 最後(=一次→二次→三次→一般の並び順で一番最後に出てくる一般販売)を採用する。
+// 「一般」という文字列が日付の近くに繰り返し書かれておらず、表の列位置だけで
+// 種別が分かるページ向け(例: 横浜F・マリノス、V・ファーレン長崎の公式サイト)。
+// 「第N節」はJリーグの試合表記として両サイトに共通して現れるため、クラブ固有の
+// 固定文字列やブロック文字数に頼らず汎用的にブロック境界を決められる。
+// 見つからない場合(シーズン最終節など)は300文字を上限として打ち切る。
 function findSaleDateSlashFormat(text, opponentHints) {
   for (const hint of opponentHints) {
     const idx = text.indexOf(hint);
     if (idx === -1) continue;
-    const blockEnd = text.indexOf('詳細は', idx);
-    if (blockEnd === -1) continue;
+    const nextSection = /第\d+節/.exec(text.slice(idx + hint.length));
+    const blockEnd = nextSection ? idx + hint.length + nextSection.index : idx + 300;
     const windowText = text.slice(idx, blockEnd);
 
     const matches = [...windowText.matchAll(/(\d{1,2})\/(\d{1,2})\([^)]{1}\)\s*(\d{1,2}):(\d{2})/g)];
