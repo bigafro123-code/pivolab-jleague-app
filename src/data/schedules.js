@@ -22,6 +22,7 @@ export const REAL_SCHEDULES = {
     { matchday: 11, isHome: true, opponentId: 'cerezo', date: '2026-10-21', kickoff: '19:00' },
     { matchday: 12, isHome: true, opponentId: 'ynmarinos', date: '2026-10-24' },
     { matchday: 13, isHome: false, opponentId: 'kobe', date: '2026-10-31' },
+    { matchday: 15, isHome: false, opponentId: 'verdy', date: '2026-11-21', kickoff: '14:00', saleDate: '2026-10-30T12:00:00+09:00' },
   ],
   // ホームゲームの発売日は公式発表(販売スケジュール、直近試合のみ順次公開)より実データを反映
   // 出典: https://www.f-marinos.com/ticket/schedule 取得日時: 2026-07-12
@@ -150,9 +151,11 @@ export const REAL_SCHEDULES = {
     { matchday: 7, isHome: true, opponentId: 'chiba', date: '2026-09-13', kickoff: '18:00', saleDate: '2026-08-21T12:00:00+09:00' },
     { matchday: 8, isHome: false, opponentId: 'urawa', date: '2026-09-19', kickoff: '18:30', saleDate: '2026-08-01T10:00:00+09:00' },
     { matchday: 9, isHome: true, opponentId: 'hiroshima', date: '2026-10-11', kickoff: '15:00' },
-    { matchday: 10, isHome: true, opponentId: 'fctokyo', date: '2026-10-17', kickoff: '14:00' },
+    { matchday: 10, isHome: true, opponentId: 'fctokyo', date: '2026-10-17', kickoff: '14:00', saleDate: '2026-09-18T12:00:00+09:00' },
     { matchday: 11, isHome: false, opponentId: 'ynmarinos', venueOverride: 'MUFGスタジアム', date: '2026-10-21', kickoff: '19:00', saleDate: '2026-09-09T12:00:00+09:00' },
-    { matchday: 12, isHome: true, opponentId: 'fukuoka', date: '2026-10-24', kickoff: '15:00' },
+    { matchday: 12, isHome: true, opponentId: 'fukuoka', date: '2026-10-24', kickoff: '15:00', saleDate: '2026-10-02T12:00:00+09:00' },
+    { matchday: 15, isHome: true, opponentId: 'nagoya', date: '2026-11-21', kickoff: '14:00', saleDate: '2026-10-30T12:00:00+09:00' },
+    { matchday: 18, isHome: true, opponentId: 'kyoto', date: '2026-12-05', kickoff: '14:00', saleDate: '2026-11-13T12:00:00+09:00' },
   ],
   // FC東京(8〜10月分)
   // ホームゲームの発売日は公式発表(価格・席割図・発売日)より実データを反映
@@ -167,7 +170,7 @@ export const REAL_SCHEDULES = {
     { matchday: 7, isHome: false, opponentId: 'gamba', date: '2026-09-12', kickoff: '19:00', saleDate: '2026-08-08T10:00:00+09:00' },
     { matchday: 8, isHome: true, opponentId: 'nagoya', venueOverride: 'MUFGスタジアム', date: '2026-09-19', kickoff: '19:00' },
     { matchday: 9, isHome: true, opponentId: 'urawa', date: '2026-10-10', kickoff: '15:00' },
-    { matchday: 10, isHome: false, opponentId: 'verdy', date: '2026-10-17', kickoff: '14:00' },
+    { matchday: 10, isHome: false, opponentId: 'verdy', date: '2026-10-17', kickoff: '14:00', saleDate: '2026-09-18T12:00:00+09:00' },
     { matchday: 11, isHome: true, opponentId: 'kashiwa', date: '2026-10-21', kickoff: '19:00' },
     { matchday: 12, isHome: true, opponentId: 'mito', date: '2026-10-25', kickoff: '16:00' },
     { matchday: 13, isHome: false, opponentId: 'okayama', date: '2026-10-31', kickoff: '14:00', saleDate: '2026-10-02T12:00:00+09:00' },
@@ -258,6 +261,7 @@ export const REAL_SCHEDULES = {
     { matchday: 11, isHome: true, opponentId: 'kashima', date: '2026-10-21', kickoff: '19:00', saleDate: '2026-10-03T12:00:00+09:00' },
     { matchday: 12, isHome: false, opponentId: 'gamba', date: '2026-10-24', kickoff: '16:00', saleDate: '2026-09-19T10:00:00+09:00' },
     { matchday: 13, isHome: true, opponentId: 'shimizu', date: '2026-10-31', saleDate: '2026-10-10T12:00:00+09:00' },
+    { matchday: 18, isHome: false, opponentId: 'verdy', date: '2026-12-05', kickoff: '14:00', saleDate: '2026-11-13T12:00:00+09:00' },
   ],
   // ヴィッセル神戸(8〜10月分)
   // ホームゲームの発売日は公式発表(チケット発売スケジュール)より実データを反映
@@ -347,7 +351,7 @@ export const REAL_SCHEDULES = {
     { matchday: 9, isHome: true, opponentId: 'okayama', date: '2026-10-10', kickoff: '15:00', saleDate: '2026-09-13T10:00:00+09:00' },
     { matchday: 10, isHome: false, opponentId: 'machida', date: '2026-10-17', kickoff: '14:00', saleDate: '2026-09-25T12:00:00+09:00' },
     { matchday: 11, isHome: true, opponentId: 'gamba', date: '2026-10-21', kickoff: '19:00', saleDate: '2026-09-27T10:00:00+09:00' },
-    { matchday: 12, isHome: false, opponentId: 'verdy', date: '2026-10-24', kickoff: '15:00' },
+    { matchday: 12, isHome: false, opponentId: 'verdy', date: '2026-10-24', kickoff: '15:00', saleDate: '2026-10-02T12:00:00+09:00' },
   ],
   // V・ファーレン長崎(8〜10月分、発売日は第1節のみ判明)
   nagasaki: [
